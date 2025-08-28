@@ -1,0 +1,26 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements.txt
+      - name: Load model and run a tiny prediction
+        run: |
+          python - <<'PY'
+          import joblib, pandas as pd, os
+          m = joblib.load(os.path.join("model","phishdetect_eml_model.pkl"))
+          df = pd.read_csv(os.path.join("model","email_dataset_prepared.csv"))
+          if "label" in df: df = df.drop(columns=["label"])
+          # Align with training columns if available
+          cols = list(getattr(m, "feature_names_in_", df.columns))
+          preds = m.predict(df[cols].head(5))
+          print("Smoke test OK. Preds:", preds.tolist())
+          PY
