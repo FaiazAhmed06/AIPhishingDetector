@@ -45,7 +45,7 @@
 ### Windows (PowerShell / CMD)
 ```bat
 py -3 -m venv .venv
-.\.venv\Scriptsctivate
+.\.venv\Scriptsactivate
 pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -70,7 +70,7 @@ Open the link Streamlit prints (e.g., http://localhost:8501), then upload:
 Each row represents one email/URL’s engineered features. The model expects these columns (the app will **ignore extra columns** and will warn if any are missing):
 
 ```csv
-has_ip,has_at,url_length,domain_length,count_dots,count_hyphens,count_subdomains,https_token,prefix_suffix,dns_record,web_traffic,domain_age,iframe,mouse_over,right_click,popup_window,submit_to_email,sfh,abnormal_url,label
+has_at,url_length,domain_length,count_dots,count_hyphens,count_subdomains,https_token,prefix_suffix,dns_record,web_traffic,domain_age,iframe,mouse_over,right_click,popup_window,submit_to_email,sfh,abnormal_url,label
 ```
 
 - Values are numeric flags or small integers (0/1 for most).
@@ -133,6 +133,10 @@ PhishDetectAI/
   assets/
     screenshot-1.png
     screenshot-2.png
+    screenshot-3.png
+    screenshot-4.png
+    screenshot-5.png
+    screenshot-6.png
     demo.gif                    # (optional)
   .github/
     workflows/ci.yml            # (optional) smoke test CI
